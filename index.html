@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ヴァンサバもどき</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud" aria-label="status">
+        <div>
+          <span class="label">LEVEL</span>
+          <strong id="level">1</strong>
+        </div>
+        <div>
+          <span class="label">HP</span>
+          <strong id="hp">100</strong>
+        </div>
+        <div>
+          <span class="label">TIME</span>
+          <strong id="time">0:00</strong>
+        </div>
+        <div>
+          <span class="label">KILLS</span>
+          <strong id="kills">0</strong>
+        </div>
+      </section>
+
+      <section class="game-wrap">
+        <canvas id="game" aria-label="ヴァンサバもどき game"></canvas>
+        <div id="start" class="overlay">
+          <h1>ヴァンサバもどき</h1>
+          <p>3Dアリーナで敵を倒し、経験値を集め、強化を選び続けるミニ・サバイバー。</p>
+          <button id="startButton" type="button">スタート</button>
+          <p class="small">移動: WASD / 矢印キー　狙う: マウス　強化選択: クリック</p>
+        </div>
+        <div id="levelUp" class="overlay hidden">
+          <h2>レベルアップ</h2>
+          <div id="choices" class="choices"></div>
+        </div>
+        <div id="gameOver" class="overlay hidden">
+          <h2 id="endTitle">Game Over</h2>
+          <p id="endText"></p>
+          <button id="restartButton" type="button">もう一度</button>
+        </div>
+      </section>
+
+      <section class="bar">
+        <div class="xp">
+          <div id="xpFill"></div>
+        </div>
+        <div id="build" class="build">武器: 1本 / 威力16 / 貫通0 / 強化なし</div>
+      </section>
+    </main>
+
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
